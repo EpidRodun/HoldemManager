@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HoldemManager · 블라인드 타이머</title>
+<style>
+:root{color-scheme:dark;--bg:#050607;--panel:#111416;--line:#2b3034;--muted:#a9b1b8;--accent:#b8f76a;--warn:#ffc76b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f6f8;padding: max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}h1{font-size:1rem;margin:0;letter-spacing:.08em}header p{color:var(--muted);font-size:.875rem;margin:6px 0 0}a{color:var(--muted);text-underline-offset:4px;font-size:.875rem}button,select{font:inherit;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#1b2023;color:#fff;padding:10px 14px;touch-action:manipulation}button{cursor:pointer;font-weight:650}button:disabled{opacity:.38;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);margin-bottom:16px}.badge{border:1px solid var(--line);border-radius:100px;padding:7px 12px;color:var(--accent)}.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}.level{color:var(--accent);font-size:1rem;font-weight:700;letter-spacing:.08em}.clock{font-size:clamp(5rem,20vw,10rem);font-weight:750;line-height:1.12;letter-spacing:-.06em;margin:8px 0}.blind{font-size:clamp(2.3rem,9vw,4.8rem);font-weight:720;line-height:1.2;white-space:nowrap}.label{font-size:.875rem;color:var(--muted)}.ante{margin:12px 0;color:var(--muted)}.ante.active{color:var(--warn)}.next{font-size:.95rem;color:var(--muted);margin:16px 0 4px}.track{height:5px;border-radius:10px;background:#30363a;overflow:hidden;margin-top:20px}.track span{height:100%;display:block;background:var(--accent);width:0}.controls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-top:16px}.primary{background:var(--accent);border-color:var(--accent);color:#101807}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px;min-width:0}.value{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:720;margin:8px 0;overflow-wrap:anywhere}.value small{font-size:1rem;color:var(--muted);font-weight:400}.counter{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;text-align:center}.counter .value{font-size:1.8rem;line-height:1.15}.counter .value small{display:block;font-size:.875rem;white-space:nowrap}.counter button{min-width:44px;padding:8px}.sub{font-size:.875rem;color:var(--muted);line-height:1.5;margin:8px 0 0}.metrics{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 2px;font-size:.95rem;color:var(--muted)}.metrics b{color:#fff;font-weight:600}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0 16px}.tools button{font-size:.875rem}.device{font-size:.875rem;color:var(--muted);line-height:1.6;margin:0 0 16px}.message{color:var(--warn);font-size:.95rem;min-height:1.5em;line-height:1.5}.storage{color:var(--warn);font-size:.875rem}details{border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;min-height:44px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.875rem;white-space:nowrap}th,td{text-align:right;padding:12px 8px;border-bottom:1px solid #252a2d}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}tr.current{color:var(--accent);background:#182113}select{max-width:100%;flex:1}footer{color:var(--muted);font-size:.875rem;line-height:1.7;margin-top:20px}.break .clock{color:var(--warn)}.ending .clock{color:var(--accent)}
+@media(max-width:540px){header{margin-bottom:16px}.hero{padding:18px 12px}.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px 12px}.chips{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.chips .value{font-size:1.8rem}.controls button{padding:12px 6px}.topline{font-size:.875rem}.counter{gap:6px}.counter button{min-width:44px}.metrics{font-size:.875rem}.blind{font-size:clamp(2.1rem,9vw,3rem)}}
+@media(orientation:landscape) and (max-height:600px){header{margin-bottom:10px}.dashboard{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.hero{grid-row:1/3;padding:12px}.clock{font-size:clamp(4.5rem,14vw,7rem);margin:0}.blind{font-size:clamp(2.2rem,6vw,3.8rem)}.controls{grid-column:2;margin-top:0;align-self:start}.stats{grid-column:2;grid-template-columns:1fr 1fr;margin-top:0}.chips{grid-column:1/-1;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}.card{padding:10px}.value{font-size:1.8rem;margin:4px 0}.next{margin-top:8px}.track{margin-top:12px}.ante{margin:6px 0}.metrics{padding:12px 0}}
+@media(max-width:360px){.stats{grid-template-columns:1fr}.counter{grid-template-columns:48px 1fr 48px}.counter .value small{display:inline;margin-left:4px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>HOLDEM MANAGER</h1><p>TOURNAMENT CLOCK · 180 MIN</p></div><a href="./index.html">경기 관리</a></header>
+<div class="topline"><span>14명 · 시작 칩 20,000</span><span id="status" class="badge" role="status">시작 대기</span></div>
+<div class="dashboard">
+<section class="hero" id="hero" aria-label="블라인드 타이머">
+<div class="level" id="level">LEVEL 01 / 14</div>
+<div class="clock" id="clock" role="timer" aria-label="현재 레벨 남은 시간">15:00</div>
+<div class="label" id="blind-label">SMALL BLIND / BIG BLIND</div>
+<div class="blind" id="blind">100 / 200</div>
+<div class="ante" id="ante">BB 앤티 없음</div>
+<div class="next" id="next"></div>
+<div class="track" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" id="progress"><span id="bar"></span></div>
+</section>
+<div class="controls"><button id="previous">이전</button><button class="primary" id="toggle">시작</button><button id="next-level">다음</button></div>
+<div class="stats">
+<section class="card"><div class="label">생존 인원</div><div class="counter"><button id="players-minus" aria-label="생존 인원 1명 감소">−</button><div class="value"><span id="players">14</span></div><button id="players-plus" aria-label="생존 인원 1명 증가">＋</button></div><p class="sub">전체 참가 14명</p></section>
+<section class="card"><div class="label">리바이 <span id="rebuy-state">접수 중</span></div><div class="counter"><button id="rebuys-minus" aria-label="리바이 1회 취소">−</button><div class="value"><span id="rebuys">0</span><small> / 20</small></div><button id="rebuys-plus" aria-label="리바이 1회 추가">＋</button></div><p class="sub" id="rebuy-left"></p></section>
+<section class="card chips"><div><div class="label">총 칩 / 평균 칩</div><div class="value" id="total-chips">280,000</div></div><p class="sub">평균 <strong id="average-chips">20,000</strong><br>리바이 1회 +20,000</p></section>
+</div>
+</div>
+<div class="metrics"><span>경과 <b id="elapsed">00:00</b> / 180:00</span><span>종료까지 <b id="remaining">180:00</b></span></div>
+<div class="message" id="message" role="status" aria-live="polite"></div><p class="storage" id="storage-error" role="alert" hidden></p>
+<div class="tools"><button id="sound" aria-pressed="true">알림음 켜짐</button><button id="wake" aria-pressed="true">화면 유지 켜짐</button><button id="sound-test">소리 테스트</button><button id="reset">전체 초기화</button></div>
+<p class="device" id="device"></p>
+<details><summary>블라인드 일정 · 레벨 이동</summary><div class="tools"><select id="jump" aria-label="이동할 레벨"></select><button id="jump-button">선택 레벨로 이동</button></div><p class="sub">이전·다음·선택 이동은 해당 구간 시작 시각으로 이동하고 일시정지합니다. 리바이 마감 시각도 함께 바뀝니다.</p><div class="tablewrap"><table><thead><tr><th>구간</th><th>시작</th><th>시간</th><th>SB / BB</th><th>BB 앤티</th></tr></thead><tbody id="schedule"></tbody></table></div></details>
+<footer>60분 경과 후 5분 휴식 포함 · 120분부터 리바이 마감 및 BB 앤티 적용<br>진행 상태는 이 브라우저에 자동 저장됩니다. 실행 중 화면을 벗어나도 경과 시간을 반영합니다.<br>아이폰에서는 Safari로 HTTPS 주소를 열어 사용하세요. 백그라운드·무음 모드에서는 소리 알림이 제한될 수 있습니다.</footer>
+</main>
+<script>
+'use strict';
+const KEY = 'holdem_blind_timer_v1';
+const MINUTE = 60000, TOTAL = 180 * MINUTE, CUTOFF = 120 * MINUTE;
+const BLINDS = [[100,200,15],[200,400,15],[300,600,15],[400,800,15],[500,1000,15],[600,1200,15],[800,1600,15],[1000,2000,10],[1500,3000,10],[2500,5000,10],[4000,8000,10],[6000,12000,10],[10000,20000,10],[20000,40000,10]];
+const STAGES = [];
+let offset = 0;
+BLINDS.forEach(([sb,bb,minutes],i) => {
+  if (i === 4) { STAGES.push({level:0,sb:0,bb:0,start:offset,duration:5*MINUTE}); offset += 5*MINUTE; }
+  STAGES.push({level:i+1,sb,bb,start:offset,duration:minutes*MINUTE}); offset += minutes*MINUTE;
+});
+const $ = id => document.getElementById(id);
+const format = value => Math.round(value).toLocaleString('en-US');
+const time = ms => { const s = Math.max(0,Math.ceil(ms / 1000)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; };
+const fresh = () => ({version:1,elapsed:0,running:false,players:14,rebuys:0,sound:true,wake:true,savedAt:Date.now()});
+let state = fresh(), anchor = Date.now(), audio = null, lock = null, wakePending = false, wakeText = '', lastSave = 0;
+const stageIndex = elapsed => elapsed >= TOTAL ? STAGES.length-1 : STAGES.findIndex(s => elapsed < s.start+s.duration);
+function notice(text) { $('message').textContent = text; }
+function storageError(text) { $('storage-error').hidden = false; $('storage-error').textContent = text; }
+function restore() {
+  try {
+    const raw = localStorage.getItem(KEY); if (!raw) return;
+    const v = JSON.parse(raw);
+    if (!v || v.version !== 1 || !Number.isFinite(v.elapsed) || v.elapsed < 0 || v.elapsed > TOTAL || !Number.isSafeInteger(v.savedAt) || v.savedAt <= 0 || !Number.isInteger(v.players) || v.players < 1 || v.players > 14 || !Number.isInteger(v.rebuys) || v.rebuys < 0 || v.rebuys > 20 || ['running','sound','wake'].some(k => typeof v[k] !== 'boolean')) throw new Error('invalid');
+    state = {version:1,elapsed:v.elapsed,running:v.running,players:v.players,rebuys:v.rebuys,sound:v.sound,wake:v.wake,savedAt:v.savedAt};
+    if (state.running) state.elapsed = Math.min(TOTAL,state.elapsed+Math.max(0,Date.now()-state.savedAt));
+    if (state.elapsed === TOTAL) state.running = false;
+    notice('저장된 진행 상태를 복원했습니다.');
+  } catch (_) { storageError('저장 상태를 읽지 못했습니다. 기본값으로 시작합니다. 브라우저 저장 공간을 확인하세요.'); }
+  anchor = Date.now();
+}
+function save() {
+  state.savedAt = Date.now();
+  try { localStorage.setItem(KEY,JSON.stringify(state)); } catch (_) { storageError('자동 저장을 사용할 수 없습니다. 이 화면을 닫으면 진행 상태가 사라질 수 있습니다.'); }
+  lastSave = Date.now();
+}
+function prepareAudio() {
+  if (!state.sound) return;
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) { notice('이 브라우저에서는 알림음을 지원하지 않습니다.'); return; }
+    if (!audio) audio = new Context();
+    if (audio.state !== 'running') audio.resume().catch(() => notice('소리 테스트를 눌러 알림음을 활성화하세요.'));
+  } catch (_) { notice('알림음을 활성화하지 못했습니다. 소리 테스트를 눌러주세요.'); }
+}
+function beep() {
+  if (!state.sound) return;
+  if (!audio || audio.state !== 'running') { notice('구간이 변경되었습니다. 알림음은 소리 테스트를 눌러 활성화하세요.'); return; }
+  try {
+    [0,.26,.52].forEach(delay => {
+      const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime+delay;
+      osc.frequency.value = delay === .52 ? 1046 : 784;
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(.25,t+.015); gain.gain.exponentialRampToValueAtTime(.001,t+.2);
+      osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t+.21);
+    });
+  } catch (_) { notice('알림음 재생을 확인해주세요.'); }
+}
+async function updateWake() {
+  const desired = state.wake && state.running && document.visibilityState === 'visible';
+  if (!desired) { if (lock) { const old=lock; lock=null; old.release().catch(()=>{}); } renderDevice(); return; }
+  if (!('wakeLock' in navigator)) { wakeText='화면 유지 미지원 · iPhone 자동 잠금 설정을 확인하세요.'; renderDevice(); return; }
+  if (lock || wakePending) return;
+  wakePending = true;
+  try {
+    const acquired = await navigator.wakeLock.request('screen');
+    if (!state.wake || !state.running || document.visibilityState !== 'visible') { await acquired.release(); return; }
+    lock = acquired; wakeText='';
+    acquired.addEventListener('release',() => { if (lock === acquired) { lock=null; wakeText='화면 유지가 해제되었습니다. 화면 유지 버튼으로 다시 켜주세요.'; renderDevice(); } });
+  } catch (_) { wakeText='화면 유지 요청 실패 · 저전력 모드 및 자동 잠금 설정을 확인하세요.'; }
+  finally { wakePending=false; renderDevice(); }
+}
+function renderDevice() {
+  $('device').textContent = lock ? '화면 꺼짐 방지 활성 · 자동 저장 사용' : wakeText || (state.wake ? '화면 꺼짐 방지 대기 · 타이머 실행 시 요청합니다.' : '화면 꺼짐 방지 꺼짐');
+}
+function sync() {
+  const now = Date.now();
+  if (state.running) {
+    const before = stageIndex(state.elapsed), wasOpen = state.elapsed < CUTOFF;
+    state.elapsed = Math.min(TOTAL,state.elapsed+Math.max(0,now-anchor));
+    if (state.elapsed >= TOTAL) { state.running=false; notice('180분 일정이 종료되었습니다.'); beep(); updateWake(); }
+    else if (stageIndex(state.elapsed) !== before) { notice(wasOpen && state.elapsed >= CUTOFF ? '리바이 마감 · BB 앤티가 시작됩니다.' : STAGES[stageIndex(state.elapsed)].level === 0 ? '5분 휴식입니다.' : '다음 블라인드 레벨입니다.'); beep(); }
+  }
+  anchor = now;
+}
+function render() {
+  const index = stageIndex(state.elapsed), s = STAGES[index], done = state.elapsed >= TOTAL, open = state.elapsed < CUTOFF;
+  $('status').textContent = done ? '일정 종료' : state.running ? s.level ? '진행 중' : '휴식 중' : state.elapsed ? '일시정지' : '시작 대기';
+  $('hero').className='hero'+(!s.level?' break':'')+(done?' ending':'');
+  $('level').textContent=done?'TOURNAMENT COMPLETE':s.level?`LEVEL ${String(s.level).padStart(2,'0')} / 14`:'BREAK · 5 MIN';
+  $('clock').textContent=time(done?0:s.start+s.duration-state.elapsed);
+  $('blind-label').textContent=s.level?'SMALL BLIND / BIG BLIND':'60분 경과 · 휴식 시간';
+  $('blind').textContent=s.level?`${format(s.sb)} / ${format(s.bb)}`:'잠시 쉬어가세요';
+  if (!s.level) $('blind').style.fontSize='clamp(1.7rem,6vw,3rem)'; else $('blind').style.fontSize='';
+  $('ante').textContent=s.start>=CUTOFF?`BB 앤티 ${format(s.bb)}`:'BB 앤티 없음';
+  $('ante').className='ante'+(s.start>=CUTOFF?' active':'');
+  const n=STAGES[index+1];
+  $('next').textContent=done?'수고하셨습니다.':n?n.level?`다음 · ${format(n.sb)} / ${format(n.bb)}${n.start>=CUTOFF?' · BB 앤티 '+format(n.bb):''}`:'다음 · 5분 휴식':'마지막 레벨';
+  $('toggle').textContent=state.running?'정지':state.elapsed?'재개':'시작'; $('toggle').disabled=done;
+  $('previous').disabled=state.elapsed===0; $('next-level').disabled=index===STAGES.length-1;
+  $('players').textContent=state.players; $('rebuys').textContent=state.rebuys;
+  $('players-minus').disabled=state.players<=1; $('players-plus').disabled=state.players>=14;
+  $('rebuys-minus').disabled=state.rebuys<=0; $('rebuys-plus').disabled=!open || state.rebuys>=20;
+  $('rebuy-state').textContent=!open?'마감':state.rebuys>=20?'한도 도달':'접수 중';
+  $('rebuy-left').textContent=open?`마감까지 ${time(CUTOFF-state.elapsed)}`:'120분 마감 · 취소만 가능';
+  const total=280000+state.rebuys*20000;
+  $('total-chips').textContent=format(total); $('average-chips').textContent=format(total/state.players);
+  $('elapsed').textContent=time(Math.floor(state.elapsed/1000)*1000); $('remaining').textContent=time(TOTAL-state.elapsed);
+  $('bar').style.width=`${state.elapsed/TOTAL*100}%`; $('progress').setAttribute('aria-valuenow',String(Math.floor(state.elapsed/MINUTE)));
+  $('sound').textContent=state.sound?'알림음 켜짐':'알림음 꺼짐'; $('sound').setAttribute('aria-pressed',String(state.sound));
+  $('wake').textContent=state.wake?'화면 유지 켜짐':'화면 유지 꺼짐'; $('wake').setAttribute('aria-pressed',String(state.wake));
+  document.querySelectorAll('#schedule tr').forEach((row,i)=>{row.classList.toggle('current',i===index);if(i===index)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
+  document.title=`${time(done?0:s.start+s.duration-state.elapsed)} · ${!s.level?'휴식':'L'+s.level} · HoldemManager`;
+  renderDevice();
+}
+function change(action) { sync(); action(); save(); render(); updateWake(); }
+function move(index) {
+  if (index<0 || index>=STAGES.length) return;
+  if (!window.confirm('선택한 구간의 시작으로 이동하고 일시정지할까요? 경과 시간과 리바이 마감 여부도 변경됩니다.')) return;
+  change(()=>{state.elapsed=STAGES[index].start;state.running=false;anchor=Date.now();notice('구간을 이동했습니다. 재개 버튼으로 진행하세요.');});
+}
+$('toggle').addEventListener('click',()=>{prepareAudio();change(()=>{if(state.elapsed>=TOTAL)return;state.running=!state.running;anchor=Date.now();notice(state.running?'타이머가 진행 중입니다.':'타이머를 일시정지했습니다.');});});
+$('previous').addEventListener('click',()=>{sync();move(stageIndex(state.elapsed)-1);});
+$('next-level').addEventListener('click',()=>{sync();move(stageIndex(state.elapsed)+1);});
+$('jump-button').addEventListener('click',()=>move(Number($('jump').value)));
+for (const [id,key,delta,min,max] of [['players-minus','players',-1,1,14],['players-plus','players',1,1,14],['rebuys-minus','rebuys',-1,0,20],['rebuys-plus','rebuys',1,0,20]]) {
+  $(id).addEventListener('click',()=>change(()=>{if(key==='rebuys' && delta>0 && state.elapsed>=CUTOFF){notice('리바이가 마감되었습니다.');return;}state[key]=Math.max(min,Math.min(max,state[key]+delta));}));
+}
+$('sound').addEventListener('click',()=>change(()=>{state.sound=!state.sound;prepareAudio();}));
+$('sound-test').addEventListener('click',async()=>{if(!state.sound){notice('알림음을 먼저 켜주세요.');return;}prepareAudio();try{if(audio)await audio.resume();beep();notice('기기 음량과 무음 모드를 확인하세요.');}catch(_){notice('알림음을 재생할 수 없습니다.');}});
+$('wake').addEventListener('click',()=>change(()=>{state.wake=!state.wake;wakeText='';if(!state.running)notice('화면 유지는 타이머 진행 중 활성화됩니다.');}));
+$('reset').addEventListener('click',()=>{if(window.confirm('시간, 생존 인원, 리바이를 모두 초기화할까요?'))change(()=>{const {sound,wake}=state;state={...fresh(),sound,wake};anchor=Date.now();notice('새 경기 준비가 완료되었습니다.');});});
+STAGES.forEach((s,i)=>{
+  const name=s.level?`레벨 ${s.level}`:'휴식';
+  const option=document.createElement('option');option.value=String(i);option.textContent=`${name} · ${time(s.start)} · ${s.level?format(s.sb)+' / '+format(s.bb):'5분'}`;$('jump').append(option);
+  const row=document.createElement('tr');
+  [name,time(s.start),`${s.duration/MINUTE}분`,s.level?`${format(s.sb)} / ${format(s.bb)}`:'—',s.start>=CUTOFF?format(s.bb):'—'].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.append(td);});
+  $('schedule').append(row);
+});
+document.addEventListener('visibilitychange',()=>{sync();save();render();if(document.visibilityState==='visible'){if(audio && state.sound)audio.resume().catch(()=>{});updateWake();}});
+window.addEventListener('pagehide',()=>{sync();save();});
+window.addEventListener('pageshow',()=>{sync();render();updateWake();});
+restore();render();updateWake();
+setInterval(()=>{sync();render();if(Date.now()-lastSave>=1000)save();},250);
+</script>
+</body>
+</html>
